@@ -1,0 +1,4 @@
+group,definition,n,mean_abs_daily_return_pct,median_abs_daily_return_pct,sd_abs_daily_return_pct,min_abs_daily_return_pct,max_abs_daily_return_pct,n_zero_change_pct,difference_pp
+Weekend,"Saturday-Sunday, UTC",522,1.3541,0.865,1.5781,0.0,9.77,3,
+Weekday,"Monday-Friday, UTC",1304,2.4133,1.69,2.3812,0.0,19.48,4,
+Difference (Weekend - Weekday),Weekend mean minus weekday mean,,,,,,,,-1.0592

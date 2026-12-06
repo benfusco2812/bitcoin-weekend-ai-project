@@ -1,0 +1,130 @@
+{
+  "status": "ok",
+  "metadata": {
+    "generated_at_utc": "2026-12-06T12:38:45+00:00",
+    "script": "src/my_analysis/weekend_weekday_autonomous.py",
+    "inputs": [
+      "plan.md",
+      "data/raw/bitcoin_daily_prices.csv"
+    ],
+    "plan_sha256": "e627755bf0dd3d57c21b9f8d9bf75eccd7c999eb54c3437e9aaa533568acc965",
+    "raw_file": "data/raw/bitcoin_daily_prices.csv",
+    "raw_sha256": "e2a3c285a9dcc88f18fada8e4e602ba1b53eaa8eb74ed53e91bf30535cf1f724",
+    "raw_sha256_expected_abbreviated": "e2a3c285...f1f724",
+    "raw_sha256_abbreviated_match": true,
+    "analysis_window_start": "2021-01-01",
+    "analysis_window_end": "2025-12-31",
+    "date_semantics": "UTC day, as confirmed by the Maketo README",
+    "readme_url": "https://huggingface.co/datasets/Maketocom/bitcoin-historical-returns/blob/main/README.md",
+    "source_credit_url": "https://maketo.com/bitcoin/historical-returns",
+    "outcome": "abs(change_pct)",
+    "outcome_unit": "percent (%)",
+    "difference_unit": "percentage points (pp)",
+    "analysis_type": "descriptive; no significance test",
+    "random_seed": null,
+    "implementation_decisions": [
+      "Implemented the plan parameters directly instead of parsing plan.md prose at runtime, to avoid brittle text parsing.",
+      "plan.md gives only an abbreviated raw-file SHA-256 (e2a3c285...f1f724); I checked the current file's prefix and suffix and recorded its full SHA-256.",
+      "Used pandas for parsing and grouping plus a separate math.fsum loop for an independent mean check, as required by plan.md.",
+      "Used Series.dt.day_of_week rather than the deprecated Series.dt.dayofweek to avoid a pandas 4 compatibility warning.",
+      "Applied only the plan's exclusions: rows outside the date window and missing/non-numeric change_pct. Zeros and outliers were retained.",
+      "Overrode plan.md's results/guided/ output folder to results/autonomous/ as requested for this run.",
+      "Computed the weekend-minus-weekday difference from unrounded group means; displayed means and the difference to 4 decimal places.",
+      "Included optional secondary descriptives (median, SD, min, max, zero counts) permitted by plan.md; these do not change the primary estimand.",
+      "If any validation check fails, the script writes a validation-failure report and does not produce a comparison.",
+      "Did not run a significance test and do not draw causal conclusions, in line with plan.md."
+    ]
+  },
+  "validation": {
+    "sha256_abbreviated_match": true,
+    "sha256_expected_abbreviated": "e2a3c285...f1f724",
+    "sha256_actual_full": "e2a3c285a9dcc88f18fada8e4e602ba1b53eaa8eb74ed53e91bf30535cf1f724",
+    "header": [
+      "date",
+      "open_usd",
+      "high_usd",
+      "low_usd",
+      "close_usd",
+      "change_pct",
+      "source_url"
+    ],
+    "n_raw_rows": 5981,
+    "n_csv_reader_rows": 5981,
+    "n_invalid_dates": 0,
+    "n_duplicate_dates_full_file": 0,
+    "n_duplicate_dates_filtered": 0,
+    "n_missing_calendar_dates": 0,
+    "coverage_start": "2021-01-01",
+    "coverage_end": "2025-12-31",
+    "expected_calendar_days": 1826,
+    "n_filtered": 1826,
+    "weekend_days": 522,
+    "weekday_days": 1304,
+    "n_valid": 1826,
+    "n_excluded_missing_or_invalid_change_pct": 0,
+    "excluded_rows": [],
+    "n_weekend": 522,
+    "n_weekday": 1304,
+    "group_counts_sum_to_valid": true,
+    "independent_recomputation_max_abs_diff": 2.220446049250313e-16
+  },
+  "filter_log": [
+    {
+      "stage": "Raw data",
+      "rows_before": 5981,
+      "rows_after": 5981,
+      "rows_excluded": 0,
+      "reason": "All data rows read from the raw CSV"
+    },
+    {
+      "stage": "Date window",
+      "rows_before": 5981,
+      "rows_after": 1826,
+      "rows_excluded": 4155,
+      "reason": "Keep 2021-01-01 through 2025-12-31 inclusive"
+    },
+    {
+      "stage": "Outcome validity",
+      "rows_before": 1826,
+      "rows_after": 1826,
+      "rows_excluded": 0,
+      "reason": "Exclude missing or non-numeric change_pct"
+    },
+    {
+      "stage": "Final analysis sample",
+      "rows_before": 1826,
+      "rows_after": 1826,
+      "rows_excluded": 0,
+      "reason": "Valid daily observations in the analysis window"
+    }
+  ],
+  "results": {
+    "weekend": {
+      "n": 522,
+      "mean_abs_daily_return_pct": 1.3541,
+      "median_abs_daily_return_pct": 0.865,
+      "sd_abs_daily_return_pct": 1.5781,
+      "min_abs_daily_return_pct": 0.0,
+      "max_abs_daily_return_pct": 9.77,
+      "n_zero_change_pct": 3
+    },
+    "weekday": {
+      "n": 1304,
+      "mean_abs_daily_return_pct": 2.4133,
+      "median_abs_daily_return_pct": 1.69,
+      "sd_abs_daily_return_pct": 2.3812,
+      "min_abs_daily_return_pct": 0.0,
+      "max_abs_daily_return_pct": 19.48,
+      "n_zero_change_pct": 4
+    },
+    "difference_weekend_minus_weekday_pp": -1.0592,
+    "difference_computed_from": "unrounded group means"
+  },
+  "notes": [
+    "The reported group statistic is the arithmetic mean of abs(change_pct), in percent (%).",
+    "The difference is the weekend mean minus the weekday mean, in percentage points (pp).",
+    "Group means and the difference are displayed to 4 decimal places; the difference is computed from unrounded means.",
+    "Secondary descriptives describe absolute returns and are not a formal volatility model.",
+    "The comparison is descriptive and does not establish a causal weekend effect."
+  ]
+}

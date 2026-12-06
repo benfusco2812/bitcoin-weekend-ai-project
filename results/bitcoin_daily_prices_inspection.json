@@ -1,0 +1,158 @@
+{
+  "file": "data/raw/bitcoin_daily_prices.csv",
+  "file_bytes": 589081,
+  "sha256": "e2a3c285a9dcc88f18fada8e4e602ba1b53eaa8eb74ed53e91bf30535cf1f724",
+  "newline_style": "LF",
+  "header": [
+    "date",
+    "open_usd",
+    "high_usd",
+    "low_usd",
+    "close_usd",
+    "change_pct",
+    "source_url"
+  ],
+  "header_matches_expected": true,
+  "data_rows": 5981,
+  "csv_reader_data_rows": 5981,
+  "row_width_counts": {
+    "7": 5981
+  },
+  "date": {
+    "earliest": "2010-07-17",
+    "latest": "2026-11-30",
+    "span_days_inclusive": 5981,
+    "n_invalid": 0,
+    "invalid_examples": [],
+    "n_duplicate_rows_beyond_first": 0,
+    "duplicate_dates": [],
+    "n_missing_calendar_dates": 0,
+    "missing_calendar_dates": [],
+    "n_order_violations": 0
+  },
+  "missing_by_column": {
+    "date": 0,
+    "open_usd": 0,
+    "high_usd": 0,
+    "low_usd": 0,
+    "close_usd": 0,
+    "change_pct": 1,
+    "source_url": 0
+  },
+  "invalid_numeric_values": {
+    "open_usd": [],
+    "high_usd": [],
+    "low_usd": [],
+    "close_usd": [],
+    "change_pct": []
+  },
+  "ranges": {
+    "open_usd": {
+      "count": 5981,
+      "min": 0.04951,
+      "max": 124699.235,
+      "mean": 22633.787987324864,
+      "median": 6737.78,
+      "n_zero": 0,
+      "n_negative": 0
+    },
+    "high_usd": {
+      "count": 5981,
+      "min": 0.04951,
+      "max": 126236.0,
+      "mean": 23094.126414184913,
+      "median": 6913.85,
+      "n_zero": 0,
+      "n_negative": 0
+    },
+    "low_usd": {
+      "count": 5981,
+      "min": 0.01,
+      "max": 123101.885,
+      "mean": 22135.83385824277,
+      "median": 6565.01,
+      "n_zero": 0,
+      "n_negative": 0
+    },
+    "close_usd": {
+      "count": 5981,
+      "min": 0.04951,
+      "max": 124696.545,
+      "mean": 22643.70007083765,
+      "median": 6740.55,
+      "n_zero": 0,
+      "n_negative": 0
+    },
+    "change_pct": {
+      "count": 5980,
+      "min": -49.45,
+      "max": 73.38,
+      "mean": 0.3475919732441472,
+      "median": 0.12,
+      "n_zero": 40,
+      "n_negative": 2819
+    }
+  },
+  "ohlc_consistency": {
+    "high_lt_low": 0,
+    "high_lt_open": 0,
+    "high_lt_close": 0,
+    "low_gt_open": 0,
+    "low_gt_close": 0,
+    "non_positive_price": 0
+  },
+  "price_outliers": {
+    "n_high_low_ratio_gt_2": 11,
+    "max_high_low_ratio_row": {
+      "date": "2010-10-08",
+      "open_usd": 0.067,
+      "high_usd": 0.088,
+      "low_usd": 0.01,
+      "close_usd": 0.08685,
+      "change_pct": 29.63,
+      "high_low_ratio": 8.799999999999999
+    },
+    "min_low_row": {
+      "date": "2010-10-08",
+      "open_usd": 0.067,
+      "high_usd": 0.088,
+      "low_usd": 0.01,
+      "close_usd": 0.08685,
+      "change_pct": 29.63,
+      "high_low_ratio": 8.799999999999999
+    }
+  },
+  "change_pct_definition_check": {
+    "close_to_close": {
+      "n_compared": 5980,
+      "max_abs_diff_pp": 0.00499999999999412,
+      "n_diff_gt_0_011pp": 0,
+      "n_diff_gt_0_02pp": 0
+    },
+    "open_to_close": {
+      "n_compared": 5980,
+      "max_abs_diff_pp": 44.62684210526317,
+      "n_diff_gt_0_011pp": 702,
+      "n_diff_gt_0_02pp": 392
+    },
+    "close_to_next_open": {
+      "n_compared": 5979,
+      "max_abs_diff_pp": 73.38,
+      "n_diff_gt_0_011pp": 5924,
+      "n_diff_gt_0_02pp": 5905
+    }
+  },
+  "first_row_change_pct": "",
+  "source_url": {
+    "n_blank": 0,
+    "n_unique": 17,
+    "hosts": [
+      "maketo.com"
+    ],
+    "examples": [
+      "https://maketo.com/bitcoin/historical-returns/2012",
+      "https://maketo.com/bitcoin/historical-returns/2016",
+      "https://maketo.com/bitcoin/historical-returns/2020"
+    ]
+  }
+}

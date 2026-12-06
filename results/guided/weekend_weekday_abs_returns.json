@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "metadata": {
+    "generated_at_utc": "2026-12-06T12:36:20+00:00",
+    "script": "src/my_analysis/weekend_weekday_abs_returns.py",
+    "raw_file": "data/raw/bitcoin_daily_prices.csv",
+    "analysis_window_start": "2021-01-01",
+    "analysis_window_end": "2025-12-31",
+    "date_semantics": "UTC day, as confirmed by the Maketo README",
+    "readme_url": "https://huggingface.co/datasets/Maketocom/bitcoin-historical-returns/blob/main/README.md",
+    "source_credit_url": "https://maketo.com/bitcoin/historical-returns",
+    "outcome": "abs(change_pct)",
+    "outcome_unit": "percent (%)",
+    "difference_unit": "percentage points (pp)",
+    "random_seed": null,
+    "analysis_type": "descriptive; no significance test"
+  },
+  "validation": {
+    "sha256_expected": "e2a3c285a9dcc88f18fada8e4e602ba1b53eaa8eb74ed53e91bf30535cf1f724",
+    "sha256_actual": "e2a3c285a9dcc88f18fada8e4e602ba1b53eaa8eb74ed53e91bf30535cf1f724",
+    "sha256_match": true,
+    "header": [
+      "date",
+      "open_usd",
+      "high_usd",
+      "low_usd",
+      "close_usd",
+      "change_pct",
+      "source_url"
+    ],
+    "n_raw_rows": 5981,
+    "n_csv_reader_rows": 5981,
+    "n_invalid_dates": 0,
+    "n_duplicate_dates_full_file": 0,
+    "n_duplicate_dates_filtered": 0,
+    "n_missing_calendar_dates": 0,
+    "coverage_start": "2021-01-01",
+    "coverage_end": "2025-12-31",
+    "expected_calendar_days": 1826,
+    "n_filtered": 1826,
+    "weekend_days": 522,
+    "weekday_days": 1304,
+    "n_valid": 1826,
+    "n_excluded_missing_or_invalid_change_pct": 0,
+    "excluded_rows": [],
+    "n_weekend": 522,
+    "n_weekday": 1304,
+    "group_counts_sum_to_valid": true,
+    "independent_recomputation_max_abs_diff": 2.220446049250313e-16
+  },
+  "filter_log": [
+    {
+      "stage": "Raw data",
+      "rows_before": 5981,
+      "rows_after": 5981,
+      "rows_excluded": 0,
+      "reason": "All data rows read from the CSV"
+    },
+    {
+      "stage": "Date window",
+      "rows_before": 5981,
+      "rows_after": 1826,
+      "rows_excluded": 4155,
+      "reason": "Keep 2021-01-01 through 2025-12-31 inclusive"
+    },
+    {
+      "stage": "Outcome validity",
+      "rows_before": 1826,
+      "rows_after": 1826,
+      "rows_excluded": 0,
+      "reason": "Exclude missing or non-numeric change_pct"
+    },
+    {
+      "stage": "Final analysis sample",
+      "rows_before": 1826,
+      "rows_after": 1826,
+      "rows_excluded": 0,
+      "reason": "Valid daily observations in the analysis window"
+    }
+  ],
+  "results": {
+    "weekend": {
+      "n": 522,
+      "mean_abs_daily_return_pct": 1.3541
+    },
+    "weekday": {
+      "n": 1304,
+      "mean_abs_daily_return_pct": 2.4133
+    },
+    "difference_weekend_minus_weekday_pp": -1.0592,
+    "difference_computed_from": "unrounded group means"
+  },
+  "notes": [
+    "The reported group statistic is the arithmetic mean of abs(change_pct), in percent (%).",
+    "The difference is the weekend mean minus the weekday mean, in percentage points (pp).",
+    "Group means are displayed to 4 decimal places; the difference is computed from unrounded means.",
+    "The comparison is descriptive. It does not establish a causal weekend effect."
+  ]
+}
